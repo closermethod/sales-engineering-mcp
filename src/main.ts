@@ -28,7 +28,7 @@ const MCP_META = {
   version: "1.0.0",
   last_verified: "2026-Q2",
   author: "Elisabeth Hitz",
-  homepage: "https://elisabethhitz-mcp.netlify.app",
+  homepage: "https://mcp.elisabethhitz.com",
   github: "https://github.com/closermethod/sales-engineering-mcp",
   jurisdiction_caveat: "Outputs are structured starting templates based on publicly-documented security frameworks (SOC2, ISO 27001, HIPAA, GDPR, NIST CSF, PCI-DSS). They are NOT (a) a substitute for the actual content of your security program, (b) legal advice, (c) a certified audit attestation, (d) a guarantee of compliance. Replace bracketed placeholders with your specific facts. Have qualified security and legal counsel review before submitting any actual RFP or security questionnaire."
 } as const;
