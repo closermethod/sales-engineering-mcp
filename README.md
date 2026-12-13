@@ -12,7 +12,7 @@ Built from 10+ years of B2B enterprise sales experience.
 
 Mid-market B2B SaaS sales engineering teams burn 100-300 hours per quarter answering the same security and RFP questions. Loopio and Responsive sell point solutions for this at $30-100K/year per company.
 
-AI agents can do this work better — but they need a structured library of starting templates to draft from. This MCP provides that library.
+AI agents can do this work better, but they need a structured library of starting templates to draft from. This MCP provides that library.
 
 **Use case:** an AI agent receives a 200-question security questionnaire. It calls this MCP for each question, gets a starting template, fills in customer-specific facts, and submits a draft for human review.
 
@@ -25,7 +25,7 @@ AI agents can do this work better — but they need a structured library of star
 | `get_rfp_response_template` | 7 common RFP sections (overview, architecture, integrations, pricing, SLA, competitive displacement, references) |
 | `get_competitive_battlecard` | 3 competitive scenarios (vs legacy incumbent, vs modern competitor, vs DIY internal build) |
 | `search_questionnaire` | Free-text search across all questionnaire topics |
-| `list_all_topics` | Discovery — all available frameworks, topics, sections, scenarios |
+| `list_all_topics` | Discovery, all available frameworks, topics, sections, scenarios |
 | `get_full_pack` | Complete library for fine-tuning or full agent context |
 
 ## Sample Use
@@ -63,11 +63,11 @@ vs Legacy Incumbent · vs Modern Competitor · vs DIY Internal Build
 
 - v1.1: Add SOC 1, FedRAMP, StateRAMP, IRAP (Australia), CSA STAR, BSI C5 (Germany)
 - v1.2: Vertical-specific Q&A (FinTech: PCI deep-dive, Healthcare: HIPAA + HITRUST, EdTech: FERPA/COPPA)
-- v1.3: Bring-your-own-evidence adapter — pull current attestations from Vanta/Drata via API
-- v2.0: Smart RFP-response — given a full RFP doc, pre-draft the entire response
+- v1.3: Bring-your-own-evidence adapter, pull current attestations from Vanta/Drata via API
+- v2.0: Smart RFP-response, given a full RFP doc, pre-draft the entire response
 
 ## Built By
 
-[Elisabeth Hitz](https://www.linkedin.com/in/elisabethhitz) — 10+ years of B2B enterprise sales experience. Worked sales engineering and RFP responses across SaaS verticals.
+[Elisabeth Hitz](https://www.linkedin.com/in/elisabethhitz), 10+ years of B2B enterprise sales experience. Worked sales engineering and RFP responses across SaaS verticals.
 
 License: MIT
