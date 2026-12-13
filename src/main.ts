@@ -1,6 +1,6 @@
 /**
  * Sales-Engineering / RFP-Response MCP Server v1.0
- * By Elisabeth Hitz — built from 10+ years of B2B enterprise sales experience
+ * By Elisabeth Hitz, built from 10+ years of B2B enterprise sales experience
  *
  * 7 tools for AI sales agents and sales engineers handling RFPs, security
  * questionnaires, technical attestations, and competitive battle cards.
@@ -54,9 +54,9 @@ const SECURITY_ATTESTATIONS: Record<string, any> = {
     typical_setup_time: "12-18 months from start to first Type II report",
     typical_cost_band: "$25K-$80K annual audit + $20K-$60K Vanta/Drata/Tugboat tooling",
     common_pitfalls: [
-      "Sharing report without NDA — your auditor will ding you on the next audit",
-      "Promising controls you don't have — Type II tests OPERATING effectiveness over the audit period",
-      "Saying 'we're SOC 2' when you only have Type I (point in time) — buyers will ask"
+      "Sharing report without NDA, your auditor will ding you on the next audit",
+      "Promising controls you don't have. Type II tests OPERATING effectiveness over the audit period",
+      "Saying 'we're SOC 2' when you only have Type I (point in time), buyers will ask"
     ]
   },
   iso_27001: {
@@ -76,14 +76,14 @@ const SECURITY_ATTESTATIONS: Record<string, any> = {
     typical_setup_time: "9-15 months from gap analysis to certification",
     typical_cost_band: "$15K-$40K cert body + $30K-$80K consultant/internal lift",
     common_pitfalls: [
-      "Stating 'ISO 27001 compliant' instead of 'certified' — these are different (compliance is self-declared, certification is third-party audited)",
+      "Stating 'ISO 27001 compliant' instead of 'certified', these are different (compliance is self-declared, certification is third-party audited)",
       "Letting cert lapse without surveillance audits",
       "Scope-shrinking to pass audit then claiming full coverage in sales materials"
     ]
   },
   hipaa: {
     framework: "HIPAA / HITECH",
-    issuing_authority: "U.S. HHS Office for Civil Rights (no formal certification body — self-attested with audit support)",
+    issuing_authority: "U.S. HHS Office for Civil Rights (no formal certification body, self-attested with audit support)",
     typical_scope: "Privacy Rule + Security Rule + Breach Notification Rule for Protected Health Information (PHI)",
     audit_period: "Continuous; OCR audits may occur",
     attestation_template: "[Company Name] supports HIPAA-compliant operations as a Business Associate. We sign Business Associate Agreements (BAAs) with covered entities. Our Security Rule controls include: encryption at rest (AES-256) and in transit (TLS 1.2+), access controls per least privilege, audit logging, BCP/DR, employee training, incident response plan with breach notification within 60 days. Our HIPAA program is reviewed annually by [Auditor or 'internal compliance team']. Penetration testing performed [annually/quarterly] by [Pentest Firm].",
@@ -98,8 +98,8 @@ const SECURITY_ATTESTATIONS: Record<string, any> = {
     typical_setup_time: "6-12 months from policy work to confident BA status",
     typical_cost_band: "$10K-$30K legal + $20K-$50K technical controls + ongoing",
     common_pitfalls: [
-      "Saying 'HIPAA certified' — there is no such thing",
-      "Refusing to sign BAA but processing PHI — this is the entire HIPAA violation",
+      "Saying 'HIPAA certified', there is no such thing",
+      "Refusing to sign BAA but processing PHI, this is the entire HIPAA violation",
       "Forgetting Breach Notification Rule timeline (60 days for affected individuals; immediate for media if 500+ in a state)"
     ]
   },
@@ -122,15 +122,15 @@ const SECURITY_ATTESTATIONS: Record<string, any> = {
     typical_setup_time: "3-9 months from privacy program inception",
     typical_cost_band: "$15K-$50K legal/DPO retainer + ongoing tooling",
     common_pitfalls: [
-      "Confusing GDPR with EU-US Data Privacy Framework (DPF) — they are layered, not equivalent",
+      "Confusing GDPR with EU-US Data Privacy Framework (DPF), they are layered, not equivalent",
       "Missing the 72-hour breach notification window",
-      "Sub-processor list staleness — must be current and notified before changes",
+      "Sub-processor list staleness, must be current and notified before changes",
       "Treating non-EU customers as EU-protected when they aren't (over-application)"
     ]
   },
   nist_csf: {
     framework: "NIST Cybersecurity Framework 2.0",
-    issuing_authority: "NIST (voluntary framework — not certifiable)",
+    issuing_authority: "NIST (voluntary framework, not certifiable)",
     typical_scope: "6 functions: Govern, Identify, Protect, Detect, Respond, Recover",
     audit_period: "Self-assessed; some governments mandate alignment",
     attestation_template: "[Company Name] aligns to the NIST Cybersecurity Framework 2.0. We have mapped our security controls to NIST CSF Functions: Govern, Identify, Protect, Detect, Respond, Recover. Our current maturity tier across functions: [Tier 1 Partial / Tier 2 Risk Informed / Tier 3 Repeatable / Tier 4 Adaptive]. Detailed mapping is available under NDA.",
@@ -139,11 +139,11 @@ const SECURITY_ATTESTATIONS: Record<string, any> = {
       "What is your current maturity tier?",
       "Provide your CSF Profile mapping for the [Govern / Identify / Protect / Detect / Respond / Recover] functions"
     ],
-    response_pattern: "Affirm alignment (NOT 'certified' — CSF is not certifiable). Specify maturity tier honestly. Offer NDA-gated profile mapping.",
+    response_pattern: "Affirm alignment (NOT 'certified', CSF is not certifiable). Specify maturity tier honestly. Offer NDA-gated profile mapping.",
     typical_setup_time: "3-6 months mapping + ongoing maturity work",
     typical_cost_band: "$0 (framework is free) + internal mapping effort",
     common_pitfalls: [
-      "Saying 'NIST CSF certified' — there is no certification",
+      "Saying 'NIST CSF certified', there is no certification",
       "Claiming Tier 4 maturity without continuous improvement evidence",
       "Mapping controls without documenting the mapping"
     ]
@@ -161,11 +161,11 @@ const SECURITY_ATTESTATIONS: Record<string, any> = {
       "When does your AoC expire?",
       "Do you store, process, or transmit cardholder data?"
     ],
-    response_pattern: "If you avoid touching card data via tokenization (e.g., Stripe Elements), say so explicitly — many companies don't need full PCI scope.",
+    response_pattern: "If you avoid touching card data via tokenization (e.g., Stripe Elements), say so explicitly, many companies don't need full PCI scope.",
     typical_setup_time: "6-18 months depending on level",
     typical_cost_band: "$30K-$200K+ for Level 1 RoC; $5K-$30K for SAQ-D",
     common_pitfalls: [
-      "Claiming PCI compliance without specifying level — 'Level 1' vs 'SAQ A' are very different",
+      "Claiming PCI compliance without specifying level, 'Level 1' vs 'SAQ A' are very different",
       "Forgetting to renew AoC annually",
       "Scope-creeping into PCI when you could tokenize and stay out"
     ]
@@ -190,7 +190,7 @@ const QUESTIONNAIRE_QA: Record<string, any> = {
   },
   "access_control_least_privilege": {
     common_phrasing: ["How do you implement least privilege?", "What is your access management approach?", "Do you use role-based access control?"],
-    template_response: "We follow least-privilege access using role-based access control (RBAC) with [identity provider — Okta / Microsoft Entra / Google Workspace]. All employee access is provisioned via IdP groups; access is reviewed quarterly per our access review SOP. Production access is restricted to a defined on-call rotation; just-in-time elevation is logged via [PAM solution / Teleport / etc.]. SSO + MFA are mandatory for all staff and SaaS tools.",
+    template_response: "We follow least-privilege access using role-based access control (RBAC) with [identity provider, Okta / Microsoft Entra / Google Workspace]. All employee access is provisioned via IdP groups; access is reviewed quarterly per our access review SOP. Production access is restricted to a defined on-call rotation; just-in-time elevation is logged via [PAM solution / Teleport / etc.]. SSO + MFA are mandatory for all staff and SaaS tools.",
     placeholders_to_fill: ["IdP", "PAM solution"],
     common_followups: ["What's your access review cadence?", "Who has admin access?", "How do you offboard?"]
   },
@@ -232,7 +232,7 @@ const QUESTIONNAIRE_QA: Record<string, any> = {
   },
   "ai_data_usage": {
     common_phrasing: ["Do you train AI on customer data?", "Is customer data sent to OpenAI / Anthropic?", "What is your AI data policy?"],
-    template_response: "We do NOT train any model — our own or third-party — on customer data. When customer data is sent to LLM providers ([Anthropic / OpenAI / Google]), we use enterprise contracts with zero-data-retention provisions ([Anthropic Workspaces / OpenAI ZDR / Google Vertex no-retention]). Customer data sent to LLM APIs is not retained beyond the request. We document each LLM provider in our DPA and update sub-processor list when models change. Customer can opt out of AI features entirely via [setting].",
+    template_response: "We do NOT train any model, our own or third-party, on customer data. When customer data is sent to LLM providers ([Anthropic / OpenAI / Google]), we use enterprise contracts with zero-data-retention provisions ([Anthropic Workspaces / OpenAI ZDR / Google Vertex no-retention]). Customer data sent to LLM APIs is not retained beyond the request. We document each LLM provider in our DPA and update sub-processor list when models change. Customer can opt out of AI features entirely via [setting].",
     placeholders_to_fill: ["LLM providers used", "ZDR contract status", "opt-out method"],
     common_followups: ["Can you prove zero-retention?", "What model versions?", "Do you log prompts?"]
   }
@@ -256,13 +256,13 @@ const RFP_TEMPLATES: Record<string, any> = {
   },
   integrations: {
     section: "Integrations",
-    template: "We integrate natively with: [list of named integrations grouped by category — CRM (Salesforce, HubSpot), MAP (Marketo, HubSpot), data warehouse (Snowflake, BigQuery, Redshift), identity (Okta, Azure AD, Google Workspace), comms (Slack, Microsoft Teams), ticketing (Zendesk, Intercom)]. Public API: [REST / GraphQL] documented at [URL]. Webhooks supported for [events]. Custom integrations available via [Zapier / Make / Workato] or our SDK. iPaaS partners: [Workato, Tray.io, Boomi].",
+    template: "We integrate natively with: [list of named integrations grouped by category, CRM (Salesforce, HubSpot), MAP (Marketo, HubSpot), data warehouse (Snowflake, BigQuery, Redshift), identity (Okta, Azure AD, Google Workspace), comms (Slack, Microsoft Teams), ticketing (Zendesk, Intercom)]. Public API: [REST / GraphQL] documented at [URL]. Webhooks supported for [events]. Custom integrations available via [Zapier / Make / Workato] or our SDK. iPaaS partners: [Workato, Tray.io, Boomi].",
     typical_length: "200-400 words",
     common_pitfalls: ["Listing integrations as 'available' when they're via Zapier (not native)", "Not noting which require specific subscription tier"]
   },
   pricing: {
     section: "Pricing",
-    template: "Our pricing is tiered: [Tier 1 — Starter] at $[X]/mo for [feature scope and limits]; [Tier 2 — Pro] at $[X]/mo for [expanded scope]; [Tier 3 — Enterprise] custom-quoted based on [seats / volume / data residency / SSO / dedicated support]. Volume discounts available at [N seats / $X annual contract value]. [Multi-year discount: 5-15%]. Payment terms: [Net 30 / Net 60 / annual prepay]. Implementation/onboarding: [included in Enterprise / one-time fee at lower tiers].",
+    template: "Our pricing is tiered: [Tier 1, Starter] at $[X]/mo for [feature scope and limits]; [Tier 2, Pro] at $[X]/mo for [expanded scope]; [Tier 3, Enterprise] custom-quoted based on [seats / volume / data residency / SSO / dedicated support]. Volume discounts available at [N seats / $X annual contract value]. [Multi-year discount: 5-15%]. Payment terms: [Net 30 / Net 60 / annual prepay]. Implementation/onboarding: [included in Enterprise / one-time fee at lower tiers].",
     typical_length: "Variable; often best in a separate pricing exhibit",
     common_pitfalls: ["Discounting before procurement asks", "Hiding total cost (calc per seat * users)", "Not breaking out training/implementation cost"]
   },
@@ -274,7 +274,7 @@ const RFP_TEMPLATES: Record<string, any> = {
   },
   competitive_displacement: {
     section: "Why us vs incumbent",
-    template: "We understand you currently use [Incumbent Vendor]. Common reasons our customers replace [Incumbent]: (1) [pain 1 — typically pricing / feature gap / vendor lock-in / poor support / outdated UI / slow innovation cadence]; (2) [pain 2]; (3) [pain 3]. Migration path from [Incumbent] is [self-serve via our import tool / managed migration in 4-8 weeks / parallel-run for 30 days]. Switching customers historically see [outcome metric] within [timeframe]. Reference customers who switched: [available under NDA].",
+    template: "We understand you currently use [Incumbent Vendor]. Common reasons our customers replace [Incumbent]: (1) [pain 1, typically pricing / feature gap / vendor lock-in / poor support / outdated UI / slow innovation cadence]; (2) [pain 2]; (3) [pain 3]. Migration path from [Incumbent] is [self-serve via our import tool / managed migration in 4-8 weeks / parallel-run for 30 days]. Switching customers historically see [outcome metric] within [timeframe]. Reference customers who switched: [available under NDA].",
     typical_length: "300-500 words",
     common_pitfalls: ["Disparaging the incumbent (looks unprofessional)", "Overpromising migration ease", "Not addressing data portability concerns"]
   },
@@ -287,7 +287,7 @@ const RFP_TEMPLATES: Record<string, any> = {
 };
 
 // =====================================================
-// COMPETITIVE BATTLECARDS (generic — fill with your own)
+// COMPETITIVE BATTLECARDS (generic, fill with your own)
 // =====================================================
 const COMPETITIVE_BATTLECARDS: Record<string, any> = {
   vs_legacy_incumbent: {
@@ -295,19 +295,19 @@ const COMPETITIVE_BATTLECARDS: Record<string, any> = {
     typical_strengths_to_lead_with: ["Modern UX", "Faster time-to-value (weeks vs months)", "Native AI vs bolt-on", "Transparent pricing", "API-first architecture", "Faster innovation cadence"],
     typical_weaknesses_to_acknowledge: ["Smaller customer base / fewer logos", "Less feature breadth (depending on segment)", "Newer team / shorter track record"],
     common_objections_and_responses: {
-      "We've used [Incumbent] for years": "Acknowledged — that's exactly why migration support is a core part of our enterprise tier. We've helped [N] customers migrate from [Incumbent] in [timeframe], and have a documented playbook including parallel-run, data integrity validation, and end-user enablement.",
+      "We've used [Incumbent] for years": "Acknowledged, that's exactly why migration support is a core part of our enterprise tier. We've helped [N] customers migrate from [Incumbent] in [timeframe], and have a documented playbook including parallel-run, data integrity validation, and end-user enablement.",
       "[Incumbent] is more enterprise-ready": "Define enterprise-ready: SOC 2 Type II, ISO 27001, GDPR, HIPAA, single sign-on, custom roles, audit logs, data residency, dedicated CSM, contractual SLA. We have [list specific items]. Where we don't yet have feature parity is [be honest], on roadmap for [Q].",
       "[Incumbent] integrates with everything": "We have [N] native integrations covering 90%+ of common enterprise stacks. For non-native: [Zapier / Workato / SDK]. List of native integrations: [URL]."
     },
     pricing_play: "Often 30-60% less TCO than legacy incumbent at equivalent feature scope. Lead with TCO calculator if procurement is involved."
   },
   vs_modern_competitor: {
-    pattern: "vs Direct Modern Competitor (similar-stage SaaS — same category)",
+    pattern: "vs Direct Modern Competitor (similar-stage SaaS, same category)",
     typical_strengths_to_lead_with: ["Pick 2-3 specific feature/UX wins, not abstractions", "Customer reference quality (G2 reviews, named logos with permission)", "Specific pricing or contract advantage"],
     typical_weaknesses_to_acknowledge: ["Honest about feature gaps", "Note where they're stronger and offer roadmap commitment if applicable"],
     common_objections_and_responses: {
       "We're already in pilot with [Competitor]": "Run both side-by-side for 4 weeks. Specific test case we recommend: [scenario where you'd win]. Loser team gets honest feedback; winner gets a fair shot. We've offered this comparison to [N] prospects in pilot with competitors.",
-      "[Competitor] is cheaper": "Surface comparison for actual usage profile (not list price). At [N seats / $X usage], your annual cost with us is [$X]; with competitor at advertised tier is [$Y]. Often the difference is [N]% — and includes [specific value].",
+      "[Competitor] is cheaper": "Surface comparison for actual usage profile (not list price). At [N seats / $X usage], your annual cost with us is [$X]; with competitor at advertised tier is [$Y]. Often the difference is [N]%, and includes [specific value].",
       "[Competitor] has [feature]": "We have it on roadmap for [Q] / We have an alternative path via [feature/integration] / We don't, but here's the trade-off."
     },
     pricing_play: "Don't engage in price war. Compete on 1-2 differentiated values that justify equal or higher price."
@@ -384,7 +384,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "get_full_pack",
-      description: "Returns the complete library — all frameworks, questionnaire Q&A, RFP templates, battlecards, and metadata. Useful for fine-tuning or full agent context loading.",
+      description: "Returns the complete library, all frameworks, questionnaire Q&A, RFP templates, battlecards, and metadata. Useful for fine-tuning or full agent context loading.",
       inputSchema: { type: "object", properties: {} }
     }
   ]
@@ -441,7 +441,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
   if (name === "get_full_pack") {
     return { content: [{ type: "text", text: JSON.stringify({
-      pack: "Sales-Engineering / RFP MCP — Complete Library v1.0",
+      pack: "Sales-Engineering / RFP MCP. Complete Library v1.0",
       author: "Elisabeth Hitz",
       credentials: ["10+ years B2B enterprise sales experience", "Hands-on security questionnaire and RFP work across SaaS verticals"],
       modules: {
